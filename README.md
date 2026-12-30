@@ -1,19 +1,25 @@
-### What's this?
+# What's this?
 
-This is a script to get the current working directory of the most recently focused Alacritty window, in niri.
+Fork of <https://github.com/khollbach/niri-alacritty-recent-cwd>
 
-### How do I use it?
+This is a script to get the current working directory of ~~the most recently focused Alacritty~~ currently focused window, in Niri, optionally filtered by `app_id` as argument.
 
-First install [Rust](https://rust-lang.org/tools/install/), and then run:
+## How do I use it?
+
+```bash
+$ nix run github:kratochvil-jan/niri-term-cwd
+$ nix run github:kratochvil-jan/niri-term-cwd -- alacritty
+$ nix run github:kratochvil-jan/niri-term-cwd -- org.wezfurlong.wezterm
 ```
-$ cargo install niri-alacritty-recent-cwd
-```
+
+Or consume it via the overlay provided by the flake
 
 Then in `~/.config/niri/config.kdl`, bind it to something like:
-```
+
+```kdl
 binds {
-    Mod+T { spawn-sh "alacritty --working-directory \"$(niri-alacritty-recent-cwd)\""; }
+    Mod+T { spawn-sh "alacritty --working-directory \"$(niri-term-cwd)\""; }
+    Mod+T { spawn-sh "alacritty --working-directory \"$(niri-term-cwd alacritty)\""; }
+    Mod+T { spawn-sh "wezterm start --always-new-process --cwd  \"$(niri-term-cwd org.wezfurlong.wezterm)\""; }
 }
 ```
-
-When you use this to open a new window, it will have the same working directory as the previous one.
